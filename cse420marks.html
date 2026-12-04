@@ -985,7 +985,7 @@ const preferMap = {
   // quiz: [/^total\s*quiz\s*mark\s*n-?2\b/i],
   assignment: [/^final\s*assignment\s*mark\b/i],
   participation: [/particip/i, /\bcp\b/i, /class/i],
-  mid: [/^midterm\s*\(\s*25\s*%\s*\)/i],
+  mid: [/^midterm\s*\(\s*20\s*%\s*\)/i],
   final: [/final\s*exam\s*\(\s*25\s*%\s*\)/i, /^final\s*mark/i],
 };
 
@@ -1353,6 +1353,7 @@ const preferMap = {
         if (i === ds.idIndex || i === ds.nameIndex) continue;
         const h = safeText(ds.headers[i]);
         const v = row[i];
+        if (categoryKey === "mid" && /^midterm\s*\(\s*20\s*%\s*\)\s*$/i.test(h.trim())) continue;
         if (isEmptyCell(h) || isEmptyCell(v)) continue;
         if (importantPatterns.some(re => re.test(h.toLowerCase()))){
           tiles.push({ k: h, v: safeText(v) });
@@ -1387,6 +1388,7 @@ const preferMap = {
         if (i === ds.idIndex) continue;
         const h = safeText(ds.headers[i]).trim();
         const v = row[i];
+        if (categoryKey === "mid" && /^midterm\s*\(\s*20\s*%\s*\)\s*$/i.test(h)) continue;
         if (isEmptyCell(h) || isEmptyCell(v)) continue;
         rowsForTable.push([h, safeText(v)]);
       }
